@@ -327,7 +327,8 @@ async def on_shutdown(app):
 
 
 async def handle_webhook(request: web.Request):
-    update = await request.json()
+    data = await request.json()
+    update = types.Update(**data)   # JSON’dan Update obyektiga aylantiramiz
     await dp.feed_update(bot, update)
     return web.Response()
 
